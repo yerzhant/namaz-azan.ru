@@ -8,7 +8,7 @@ RUN npm audit
 RUN npm run lint
 RUN npm run build
 
-FROM nginx:1.31-alpine
+FROM nginx:1.30-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 WORKDIR /namaz
 COPY --from=builder /app/dist .
